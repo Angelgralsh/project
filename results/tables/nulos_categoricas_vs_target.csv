@@ -1,0 +1,15 @@
+variable,valor,n,pct_pasajeros,tasa_transported
+HomePlanet,Earth,4602,52.94,0.424
+HomePlanet,Europa,2131,24.51,0.659
+HomePlanet,Mars,1759,20.23,0.523
+HomePlanet,(Nulo),201,2.31,0.512
+CryoSleep,False,5439,62.57,0.329
+CryoSleep,True,3037,34.94,0.818
+CryoSleep,(Nulo),217,2.5,0.488
+Destination,55 Cancri e,1800,20.71,0.61
+Destination,PSO J318.5-22,796,9.16,0.504
+Destination,TRAPPIST-1e,5915,68.04,0.471
+Destination,(Nulo),182,2.09,0.505
+VIP,False,8291,95.38,0.506
+VIP,True,199,2.29,0.382
+VIP,(Nulo),203,2.34,0.512

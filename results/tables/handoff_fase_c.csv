@@ -1,0 +1,10 @@
+variable,hallazgo_eda,decision_para_fase_c
+Transported,"Equilibrado: 4.378 True (50,4 %) vs 4.315 False (49,6 %)",Sin remuestreo; accuracy principal + F1/ROC-AUC/matriz de confusión; split 80/20 y 5-fold estratificados (SEED=42)
+Cabin,6.560 únicos; formato cubierta/número/lado; 199 nulos,"Descomponer en Deck, CabinNum y Side; agrupar cubiertas raras (T: 5 filas); descartar Cabin cruda"
+HomePlanet,"201 nulos (2,3 %); tasa de los nulos 51,2 %, cerca de la media global",Nulos → categoría 'Unknown'; one-hot
+CryoSleep,"217 nulos (2,5 %); True 81,8 % vs False 32,9 %",Nulos → 'Unknown'; one-hot
+Destination,"182 nulos (2,1 %); tasa de los nulos 50,5 %",Nulos → 'Unknown'; one-hot
+VIP,"203 nulos (2,3 %); True solo 199 casos (2,3 %) y tasa 38,2 %",Nulos → 'Unknown'; one-hot; interpretar con cautela
+Age,"179 nulos (2,1 %); 0–79 años; 70 % de los niños 0–12 se transportan; 77 valores altos por IQR son reales",Imputar mediana dentro del pipeline; conservar outliers; probar IsChild o tramos de edad
+"RoomService, FoodCourt, ShoppingMall, Spa, VRDeck","~2 % nulos; mediana 0; 62,6–65,9 % ceros; asimetría 6,3–12,6; IQR marca ~21 % de outliers reales; patrones distintos (FoodCourt va al contrario)",Imputar mediana (= 0); log1p; NO eliminar filas
+Filas con nulos,"12 columnas con ~2 % de nulos; 24 % de filas con al menos uno; sin patrón conjunto (corr. máx. 0,025)",Imputar por columna dentro de un Pipeline ajustado solo con el pliegue de entrenamiento; no eliminar filas

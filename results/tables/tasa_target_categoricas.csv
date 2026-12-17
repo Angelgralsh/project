@@ -1,0 +1,21 @@
+variable,categoria,n,tasa_transported
+HomePlanet,Europa,2131,0.659
+HomePlanet,Mars,1759,0.523
+HomePlanet,Earth,4602,0.424
+CryoSleep,True,3037,0.818
+CryoSleep,False,5439,0.329
+Destination,55 Cancri e,1800,0.61
+Destination,PSO J318.5-22,796,0.504
+Destination,TRAPPIST-1e,5915,0.471
+VIP,False,8291,0.506
+VIP,True,199,0.382
+Deck,B,779,0.734
+Deck,C,747,0.68
+Deck,G,2559,0.516
+Deck,A,256,0.496
+Deck,F,2794,0.44
+Deck,D,478,0.433
+Deck,E,876,0.357
+Deck,T,5,0.2
+Side,S,4288,0.555
+Side,P,4206,0.451

@@ -1,0 +1,7 @@
+variable,mediana_No,mediana_Si,media_No,media_Si
+Age,27.0,26.0,29.9,27.7
+RoomService,1.0,0.0,389.3,63.1
+FoodCourt,0.0,0.0,382.6,532.7
+ShoppingMall,0.0,0.0,167.6,179.8
+Spa,4.0,0.0,564.4,61.7
+VRDeck,1.0,0.0,543.6,69.1

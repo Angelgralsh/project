@@ -1,0 +1,15 @@
+columna,tipo,n_unicos,nulos,pct_nulos
+Transported,bool,2,0,0.0
+Age,float64,80,179,2.06
+ShoppingMall,float64,1115,208,2.39
+RoomService,float64,1273,181,2.08
+VRDeck,float64,1306,188,2.16
+Spa,float64,1327,183,2.11
+FoodCourt,float64,1507,183,2.11
+CryoSleep,object,2,217,2.5
+VIP,object,2,203,2.34
+HomePlanet,str,3,201,2.31
+Destination,str,3,182,2.09
+Cabin,str,6560,199,2.29
+Name,str,8473,200,2.3
+PassengerId,str,8693,0,0.0

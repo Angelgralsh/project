@@ -1,0 +1,9 @@
+variable,n_unicos,es_derivada
+HomePlanet,3,False
+Destination,3,False
+CryoSleep,2,False
+VIP,2,False
+Cabin,6560,False
+Deck,8,True
+CabinNum,1817,True
+Side,2,True
