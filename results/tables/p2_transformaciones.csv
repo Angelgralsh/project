@@ -1,0 +1,7 @@
+variables,tratamiento,justificacion
+"HomePlanet, CryoSleep, Destination, VIP, Deck, Side",Nulos a 'Unknown' + OneHotEncoder(handle_unknown='ignore'),Nominales de baja cardinalidad; nulos sin relación con el target
+"Age, CabinNum",Mediana (+ RobustScaler si escalar=True),Robusta a extremos; outliers de Age son reales
+"RoomService, FoodCourt, ShoppingMall, Spa, VRDeck",Mediana (=0) + log1p (+ RobustScaler si escalar=True),"62,6-65,9 % de ceros y asimetría 6,3-12,6; no se eliminan filas"
+Cabin,"Se descompone en Deck, CabinNum, Side; se descarta",6.560 valores únicos; formato cubierta/número/lado
+Deck = T,Se agrupa como 'Otro',Solo 5 filas
+"PassengerId, Name",Se descartan,Identificadores sin poder de generalización

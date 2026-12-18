@@ -1,0 +1,9 @@
+tema,detalle,nota
+Módulo,src/preprocessing.py,"cargar_y_dividir(), construir_preprocesador(escalar), guardar_division()"
+División,data/processed/train_split.csv y val_split.csv,"6954 / 1739 filas, estratificada, SEED=42; incluyen la columna Transported"
+Entrada del pipeline,DataFrame con las 13 columnas originales,"No quitar Cabin, Name ni PassengerId: el pipeline las gestiona"
+"Modelos lineales, SVM, KNN",construir_preprocesador(escalar=True),RobustScaler en numéricas y gastos
+"Árboles, random forest, boosting",construir_preprocesador(escalar=False),No necesitan escalado
+Dimensión de salida,33 columnas,Todas numéricas y sin nulos
+Validación,CV estratificada de 5 folds sobre train_split,No ajustar con val_split; reservado para la evaluación final
+"Referencia base (CV, train)",Regresión logística: 0.777 ± 0.007,Suelo para comparar los modelos de la Fase d
