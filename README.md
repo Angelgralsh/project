@@ -1,16 +1,16 @@
-# Persona 1 · Fases a y b — Spaceship Titanic
+# ML Challenge — Spaceship Titanic · Fases a, b y c
 
 **Actividad:** ML Challenge en equipo (VAL_PGIA02_UA2_AA01) · **Máster en Inteligencia Artificial**  
 **Challenge:** [Spaceship Titanic (Kaggle)](https://www.kaggle.com/competitions/spaceship-titanic)
 
-Carpeta **`Proyecto/` autocontenida** con la entrega de la **Persona 1** (Fases **a y b**, README y estructura del repositorio). Incluye datos, notebook, documentación, resultados y dependencias para compartirla y ejecutarla directamente.
+Carpeta **`Proyecto/` autocontenida** con las entregas de la **Persona 1** (Fases **a y b**, README y estructura) y la **Persona 2** (Fase **c**, preprocesamiento). Incluye datos, notebook, documentación, resultados y dependencias para compartirla y ejecutarla directamente.
 
 ## 1. Reparto del equipo
 
 | Persona | Responsabilidad | Estado |
 |---|---|---|
 | 1 | Fases **a y b**: definición del problema y EDA · README y estructura | **Completada** |
-| 2 | Fase **c**: preprocesamiento con pipeline reproducible | Pendiente |
+| 2 | Fase **c**: preprocesamiento con pipeline reproducible | **Completada** |
 | 3 | Fases **d y e**: modelos, comparativa e hiperparámetros | Pendiente |
 | 4 | Fases **f y g**: evaluación, errores, gráficos y conclusiones | Pendiente |
 
@@ -32,15 +32,18 @@ Proyecto/
 ├── requirements.txt                  # dependencias para reproducir
 ├── data/
 │   ├── raw/                          # train.csv, test.csv, sample_submission.csv
-│   ├── processed/
+│   ├── processed/                    # train_split.csv y val_split.csv (Fase c, sin transformar)
 │   └── README.md
 ├── docs/
 │   └── fase_a_definicion.md          # Fase a: definición del problema
+├── src/
+│   └── preprocessing.py              # Fase c: pipeline reutilizable (lo importa la Persona 3)
 ├── notebooks/
-│   └── 01_problema_y_eda.ipynb       # Fases a y b: notebook ejecutado (47 celdas)
+│   ├── 01_problema_y_eda.ipynb       # Fases a y b: notebook ejecutado (47 celdas)
+│   └── 02_preprocesamiento.ipynb     # Fase c: limpieza, pipeline y verificaciones
 └── results/
-    ├── figures/                      # 7 figuras PNG
-    └── tables/                       # 11 tablas CSV
+    ├── figures/                      # 7 figuras (Fase b) + 4 figuras 08–11 (Fase c)
+    └── tables/                       # 11 tablas (Fase b) + 6 tablas p2_* (Fase c)
 ```
 
 **Figuras**
@@ -59,14 +62,15 @@ Proyecto/
 
 ## 4. Cómo reproducir
 
-1. Instalar dependencias desde `Proyecto/`: `pip install -r requirements.txt` (pandas, numpy, matplotlib, jupyterlab).
+1. Instalar dependencias desde `Proyecto/`: `pip install -r requirements.txt` (pandas, numpy, matplotlib, scikit-learn, jupyterlab).
 2. Abrir `notebooks/01_problema_y_eda.ipynb` y ejecutar todas las celdas, o desde `Proyecto/`:
 
    ```powershell
    jupyter nbconvert --to notebook --execute --inplace notebooks/01_problema_y_eda.ipynb
    ```
 
-3. El notebook fija `SEED = 42`, localiza `train.csv` en `data/raw/` dentro de `Proyecto/` (funciona ejecutando desde `Proyecto/` o desde `Proyecto/notebooks/`) y regenera figuras y tablas en `results/`.
+3. Para la Fase c, ejecutar también `notebooks/02_preprocesamiento.ipynb` (regenera `data/processed/`, tablas `p2_*` y figuras `08–11`; tarda ~10 s).
+4. Los notebooks fijan `SEED = 42`, localiza `train.csv` en `data/raw/` dentro de `Proyecto/` (funciona ejecutando desde `Proyecto/` o desde `Proyecto/notebooks/`) y regenera figuras y tablas en `results/`.
 
 ## 5. Resultados clave del EDA
 
@@ -90,9 +94,26 @@ Detalle en `docs/fase_a_definicion.md` y `results/tables/handoff_fase_c.csv`.
 - **Mejora opcional:** explorar PCA/clustering sobre los gastos como extra no supervisado.
 - **Categóricas:** one-hot porque son variables nominales de baja cardinalidad (2–8 valores); así cada categoría tiene su propio efecto sin inventar un orden ni distancias con IDs numéricos. `CabinNum` se trata como numérica y las categorías raras (`Deck = T`) pueden agruparse.
 
-## 7. Siguientes pasos
+## 7. Fase c · Preprocesamiento (Persona 2)
 
-1. **Persona 2:** construir el pipeline de la Fase c según el handoff y validarlo en CV.
+**Código:** `src/preprocessing.py` · **Notebook:** `notebooks/02_preprocesamiento.ipynb`.
+
+- **Limpieza:** 0 duplicados, sin valores imposibles; reglas de coherencia verificadas (ningún pasajero en criosueño ni menor de 13 años tiene gasto). No se elimina ninguna fila.
+- **División:** 80/20 estratificada, `SEED = 42` → 6.954 filas de entrenamiento y 1.739 de validación (50,36 % / 50,37 % de `Transported`). Guardada **sin transformar** en `data/processed/`.
+- **Pipeline** (`construir_preprocesador(escalar)`): `Cabin` → `Deck`/`CabinNum`/`Side` (`Deck = T` → `Otro`); categóricas con nulos a `Unknown` + *one-hot*; `Age` y `CabinNum` con mediana; gastos con mediana + `log1p` (asimetría ~6–8 → ~1,1–1,3); `RobustScaler` opcional. Salida: **33 columnas, 0 nulos**.
+- **Anti-*leakage*:** todo dentro de un `Pipeline`; las medianas y categorías se aprenden solo con el conjunto de entrenamiento (verificado en el notebook).
+- **Comprobación (CV estratificada de 5 *folds*, solo train):** Dummy 0,504 · regresión logística 0,777 ± 0,007 · *random forest* 0,799 ± 0,008 de *accuracy*. Son referencias para la Fase d, no resultados finales.
+- **Traspaso a la Persona 3:** `results/tables/p2_handoff_fase_d.csv`.
+
+```python
+from src.preprocessing import cargar_y_dividir, construir_preprocesador
+X_train, X_val, y_train, y_val = cargar_y_dividir()
+pre = construir_preprocesador(escalar=True)   # True: lineales/SVM/KNN · False: árboles/boosting
+```
+
+## 8. Siguientes pasos
+
+1. ~~**Persona 2:** pipeline de la Fase c~~ (completada).
 2. **Persona 3:** comparar modelos lineales regularizados con árboles/boosting y ajustar hiperparámetros con CV estratificada.
 3. **Persona 4:** evaluar con *accuracy* + matriz de confusión/F1/ROC-AUC y revisar los errores del modelo (niños, nulos imputados, etc.).
 4. **Equipo:** continuar el trabajo dentro de esta carpeta `Proyecto/`, completar nombres y redactar el informe en PDF (8–12 páginas, sin código).

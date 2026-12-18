@@ -1,0 +1,11 @@
+comprobacion,casos,decision
+Filas duplicadas (todas las columnas),0,Ninguna: no se elimina nada
+PassengerId duplicado,0,Ninguna: no se elimina nada
+Age negativa,0,Ninguna
+Gastos negativos (celdas),0,Ninguna
+Cabin con formato inválido (cubierta/núm./lado),0,Ninguna: se puede descomponer en todas las filas con valor
+CryoSleep=True con gasto > 0,0,Regla coherente: criosueño ⇒ gasto 0
+Menores de 13 años con gasto > 0,0,Regla coherente: los niños no gastan
+CryoSleep=True con gasto nulo (celdas),361,Su valor real es 0; coincide con la mediana (0)
+Age = 0 (bebés),178,"Valores plausibles, se conservan"
+CryoSleep nulo con gasto > 0 (informativo),119,Implica CryoSleep=False; se mantiene 'Unknown' según el handoff
