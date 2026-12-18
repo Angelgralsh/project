@@ -1,0 +1,2 @@
+modelo,accuracy_val,ic95_inf,ic95_sup,accuracy_cv,f1_val,precision_val,recall_val,roc_auc_val,brier_val
+HistGradientBoosting,0.8171,0.798,0.833,0.811,0.8189,0.817,0.8208,0.9083,0.1213

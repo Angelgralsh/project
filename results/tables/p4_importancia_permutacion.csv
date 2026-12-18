@@ -1,0 +1,14 @@
+variable,caida_accuracy,sd
+CryoSleep,0.0968,0.0066
+Cabin,0.0494,0.0054
+VRDeck,0.0432,0.0051
+Spa,0.0424,0.0085
+FoodCourt,0.0324,0.0052
+RoomService,0.0258,0.0037
+Age,0.0173,0.0027
+HomePlanet,0.012,0.0041
+ShoppingMall,0.0106,0.0028
+Destination,0.0078,0.0031
+PassengerId,0.0,0.0
+Name,0.0,0.0
+VIP,-0.0004,0.0008
